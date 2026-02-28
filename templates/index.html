@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Task Master | Home{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <header>
+        <h1>My Tasks</h1>
+        <p>Stay organized, stay focused.</p>
+    </header>
+
+    <!-- Dashboard Section -->
+    <div class="dashboard fade-in">
+        <div class="stats-card">
+            <div class="stat-item">
+                <span class="stat-value" id="current-streak">0</span>
+                <span class="stat-label">Current Streak</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="total-completed">0</span>
+                <span class="stat-label">Total Completed</span>
+            </div>
+        </div>
+        <div class="heatmap-container">
+            <div class="heatmap-grid" id="heatmap-grid">
+                <!-- Squares injected via JS -->
+            </div>
+            <div class="heatmap-legend">
+                <span>Less</span>
+                <div class="legend-scale">
+                    <div class="level level-0"></div>
+                    <div class="level level-1"></div>
+                    <div class="level level-2"></div>
+                    <div class="level level-3"></div>
+                    <div class="level level-4"></div>
+                </div>
+                <span>More</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+        <button id="add-btn"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <ul id="task-list" class="task-list">
+        <!-- Tasks will be injected here via JS -->
+    </ul>
+
+    <div class="status-bar">
+        <span id="items-left">0 items left</span>
+        <button id="clear-completed">Clear Completed</button>
+    </div>
+</div>
+{% endblock %}
